@@ -5,6 +5,16 @@ Tutorial reference: [Google Mediapipe Pose for Android](https://ai.google.dev/ed
 
 ---
 
+## Table of Contents
+- [Overview](#overview)
+- [Getting Started](#getting-started)
+- [System Architecture](#system-architecture)
+- [Features](#features)
+- [Usage Flow](#usage-flow)
+- [Reaction Time Computation Logic](#reaction-time-computation-logic)
+
+---
+
 ## Overview
 This system integrates **Mediapipe Pose**, **Android USB OTG**, and a **presentation clicker (Bluetooth receiver)** to build an experimental platform for reaction time measurement.  
 
@@ -14,6 +24,25 @@ This system integrates **Mediapipe Pose**, **Android USB OTG**, and a **presenta
 
 Reaction time is estimated from **Mediapipe’s 3D pose skeleton output**, specifically by calculating the **relative distance between the two shoulders** as detected by the pose model.  
 When the user notices the screen turning green and physically turns their body, the time taken for this motion is recorded as their **reaction time**.
+
+---
+
+## Getting Started
+This project runs on Android and uses **Google Mediapipe** for pose detection.
+
+### Development Requirements
+1. **IDE:** [Android Studio](https://developer.android.com/studio) (Arctic Fox or newer)  
+2. **Android SDK:** API Level 30 (Android 10) or higher  
+3. **Mediapipe:** Version [0.10+](https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/android?hl=zh-tw#setup)  
+4. **Hardware:**  
+   - Android phone supporting **USB OTG**  
+   - Bluetooth presentation clicker (standard HID receiver type)
+
+### Installation Steps
+Clone the repository:
+```sh
+git clone https://github.com/Ray-Ream/Mediapipe-Runner-ReactionTime-Test-System.git
+```
 
 ---
 
@@ -58,11 +87,3 @@ $$
 Where:  
 - $t_{green}$: The timestamp when the system enters the **green** state.  
 - $t_{pose\_change}$: The timestamp when the **shoulder distance** exceeds a predefined threshold, indicating a turn motion.
-
----
-
-## Requirements
-- Android 10 or above  
-- Mediapipe 0.10+  
-- USB OTG compatible phone  
-- Bluetooth presentation clicker (standard HID type)  
