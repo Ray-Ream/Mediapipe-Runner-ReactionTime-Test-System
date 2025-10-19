@@ -49,15 +49,15 @@ When the user notices the screen turning green and physically turns their body, 
 
 ## Reaction Time Computation Logic
 
-The reaction time \( T_r \) is defined as:
+The reaction time $T_r$ is defined as:
 
-\[
+$$
 T_r = t_{pose\_change} - t_{green}
-\]
+$$
 
 Where:  
-- \( t_{green} \): The timestamp when the system enters the **green** state.  
-- \( t_{pose\_change} \): The timestamp when the **shoulder distance** exceeds a predefined threshold, indicating a turn motion.  
+- $t_{green}$: The timestamp when the system enters the **green** state.  
+- $t_{pose\_change}$: The timestamp when the **shoulder distance** exceeds a predefined threshold, indicating a turn motion.
 
 ---
 
